@@ -1,70 +1,46 @@
-# Getting Started with Create React App
+📁 Readme Details
+Project: Components-and-Data Status: Assets Created
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Completed Tasks:
 
-## Available Scripts
+Data Source (product.js): Created a JSON object with valid key-value pairs (name, price, description, image) and exported it using export default.
 
-In the project directory, you can run:
+Component Creation: Created four distinct files: Name.js, Price.js, Description.js, and Image.js.
 
-### `npm start`
+Data Wiring: Strictly followed the requirement to import product from './product' inside every component file to access the data directly.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Exports: Ensured every component uses export default so they are accessible to the root component.
+Project: Wiring-The-Components Why this fixes it:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Imports: The previous App.js didn't have import Image from './Image'.
 
-### `npm test`
+JSX Rendering: The previous App.js was just returning <p>Welcome...</p>. The new one returns <Image />, <Name />, etc.
+Project: Bootstrap-And-Logic Status: Styling & Logic Implemented
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+How the Logic Works (To help you explain it if asked):
 
-### `npm run build`
+The Card: We used react-bootstrap's <Card> component to wrap your 4 existing components.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The Theme: We used inline styles (style={{...}}) to force the Black background (#000) and Red borders (#D8000C).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The Greeting: {firstName ? firstName : "there!"}
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+This is a Ternary Operator. It asks: "Is firstName not empty?"
 
-### `npm run eject`
+Yes: Print the name.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+No: Print "there!".
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The User Image: {firstName && <img ... />}
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+This is Short-circuit Evaluation.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+If firstName is present (truthy), React continues and renders the image.
 
-## Learn More
+If firstName is empty, React stops and renders nothing.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Next Step: Save the file and run npm start.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Test 1: Keep const firstName = "Gemini"; -> You should see the Greeting + User Image.
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Test 2: Change to const firstName = ""; -> You should see "Hello, there!" and NO User Image.
